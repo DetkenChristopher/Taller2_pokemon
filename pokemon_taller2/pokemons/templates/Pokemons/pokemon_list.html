@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid text-center">
+    <h1>Listado de Pokemons</h1>
+    <a href="{% url "crear_pokemon"%}" class="btn btn-primary m-3" >Crear producto</a>
+    <div class="d-flex flex-wrap justify-content-center gap-5">
+        {% for Pokemons in pokemons %}
+            <div class="card" style="width: 18rem;">
+                <img 
+                    src="{{ Pokemons.image_url }}"
+                    class="card-img-top img-fluid p-3" 
+                    alt="{{ Pokemons.name }}"
+                    style="height: 200px; width:fit-content; margin:auto">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <h5 class="card-title text-truncate">{{ Pokemons.name }}</h5>
+                    <p class="card-text">Altura:{{ Pokemons.height }} cm</p>
+                    <p class="card-text">Peso: {{ Pokemons.weight }}g</p>
+                    <p class="card-text">{{ Pokemons.types }}</p>
+                    <p class="h4"> {{ product.price }}</p>
+                   <a href="{% url 'detalle_pokemon' Pokemons.id %}" class="btn btn-primary">
+            Ver detalles
+        </a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No hay Pokemons disponibles.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock content %}
