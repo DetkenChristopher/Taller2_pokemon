@@ -10,7 +10,7 @@ def get_pokemon_list(limit=20):
         return []
     return response.json().get("results", [])
 
-def load_pokemons(n=10):
+def load_pokemons(n=100):
     if Pokemon.objects.count():
         return "Pokemons ya cargados"
 

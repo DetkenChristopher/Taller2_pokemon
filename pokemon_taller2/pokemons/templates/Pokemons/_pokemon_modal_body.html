@@ -1,0 +1,55 @@
+{# Este archivo es el que responde a la ruta 'pokemon_modal' #}
+<div class="pdx-device">
+
+
+  <div class="pdx-left">
+    <div class="pdx-topbar">
+      <span class="pdx-light blue"></span>
+      <span class="pdx-light red"></span>
+      <span class="pdx-light yellow"></span>
+      <span class="pdx-light green"></span>
+    </div>
+
+    <div class="pdx-screen">
+      <div class="pdx-screen-inner">
+        <img src="{{ pokemon.image_url }}" alt="{{ pokemon.name }}" class="pdx-sprite">
+      </div>
+    </div>
+
+    <div class="pdx-controls">
+      <div class="pdx-dpad">
+        <span class="up"></span>
+        <span class="right"></span>
+        <span class="down"></span>
+        <span class="left"></span>
+      </div>
+      <div class="pdx-ab">
+        <span class="btn-a"></span>
+        <span class="btn-b"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bisagra -->
+  <div class="pdx-hinge"></div>
+
+  <!-- Tapa derecha (datos) -->
+  <div class="pdx-right">
+    <h3 class="pdx-title">#{{ pokemon.id }} — {{ pokemon.name|capfirst }}</h3>
+
+    <ul class="pdx-specs">
+      <li><strong>Altura:</strong> {{ pokemon.height }}</li>
+      <li><strong>Peso:</strong> {{ pokemon.weight }}</li>
+      <li><strong>Tipos:</strong> {{ pokemon.types }}</li>
+    </ul>
+
+    <div class="pdx-meter">
+      <div class="bar"></div>
+    </div>
+
+    <div class="pdx-grid">
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 {%extends "base.html" %}
 
-{% block title%}  Crear product {%endblock title%}
+{% block title%}  Crear Pokemons {%endblock title%}
 
 {%load django_bootstrap5 %}
 
@@ -13,7 +13,9 @@
             {% csrf_token %}
             {% bootstrap_form form %}
             {% bootstrap_button button_type="submit" content="Guardar" %}
-            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'pokemon_list' %}" class="btn btn-primary">
+                    Volver a la lista
+                </a>
         </form>
     </div>
 {% endblock content %}

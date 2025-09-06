@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import Pokemon
 from .forms import PokemonForm
 # Create your views here.
@@ -20,3 +20,8 @@ def crear_pokemon(request):
     else:
         form = PokemonForm()
     return render(request, 'Pokemons/pokemon_form.html', {'form': form})
+
+def pokemon_modal(request, id):
+    
+    pokemon = get_object_or_404(Pokemon, id=id)
+    return render(request, 'pokemons/_pokemon_modal_body.html', {'pokemon': pokemon})
